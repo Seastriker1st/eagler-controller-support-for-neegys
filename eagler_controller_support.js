@@ -281,77 +281,77 @@
     var leftClickBind = ModAPI.util.wrap(ModAPI.reflect.getClassById("net.minecraft.client.settings.KeyBinding").constructors[0](
         ModAPI.util.str("Left Click"),
         CONTROLLER_CONSTANT + 10,
-        ModAPI.util.str("Gamepad Support")
+        ModAPI.util.str("key.categories.misc")
     ));
     ModAPI.settings.keyBindings.push(leftClickBind.getRef());
 
     var rightClickBind = ModAPI.util.wrap(ModAPI.reflect.getClassById("net.minecraft.client.settings.KeyBinding").constructors[0](
         ModAPI.util.str("Right Click"),
         CONTROLLER_CONSTANT + 11,
-        ModAPI.util.str("Gamepad Support")
+        ModAPI.util.str("key.categories.misc")
     ));
     ModAPI.settings.keyBindings.push(rightClickBind.getRef());
 
     var lookingBind = ModAPI.util.wrap(ModAPI.reflect.getClassById("net.minecraft.client.settings.KeyBinding").constructors[0](
         ModAPI.util.str("Looking (any direction)"),
         STICK_CONSTANT + 0,
-        ModAPI.util.str("Gamepad Support")
+        ModAPI.util.str("key.categories.misc")
     ));
     ModAPI.settings.keyBindings.push(lookingBind.getRef());
 
     var hotbarPreviousBind = ModAPI.util.wrap(ModAPI.reflect.getClassById("net.minecraft.client.settings.KeyBinding").constructors[0](
         ModAPI.util.str("Hotbar Previous"),
         CONTROLLER_CONSTANT + 4,
-        ModAPI.util.str("Gamepad Support")
+        ModAPI.util.str("key.categories.misc")
     ));
     ModAPI.settings.keyBindings.push(hotbarPreviousBind.getRef());
 
     var hotbarNextBind = ModAPI.util.wrap(ModAPI.reflect.getClassById("net.minecraft.client.settings.KeyBinding").constructors[0](
         ModAPI.util.str("Hotbar Next"),
         CONTROLLER_CONSTANT + 5,
-        ModAPI.util.str("Gamepad Support")
+        ModAPI.util.str("key.categories.misc")
     ));
     ModAPI.settings.keyBindings.push(hotbarNextBind.getRef());
 
     var shiftClickBind = ModAPI.util.wrap(ModAPI.reflect.getClassById("net.minecraft.client.settings.KeyBinding").constructors[0](
         ModAPI.util.str("Shift Click"),
         0,
-        ModAPI.util.str("Gamepad Support")
+        ModAPI.util.str("key.categories.misc")
     ));
     ModAPI.settings.keyBindings.push(shiftClickBind.getRef());
 
     var openSettingsBind = ModAPI.util.wrap(ModAPI.reflect.getClassById("net.minecraft.client.settings.KeyBinding").constructors[0](
         ModAPI.util.str("Open Settings"),
         0,
-        ModAPI.util.str("Gamepad Support")
+        ModAPI.util.str("key.categories.misc")
     ));
     ModAPI.settings.keyBindings.push(openSettingsBind.getRef());
 
     var parentScreenBind = ModAPI.util.wrap(ModAPI.reflect.getClassById("net.minecraft.client.settings.KeyBinding").constructors[0](
         ModAPI.util.str("Parent Screen / Back"),
         0,
-        ModAPI.util.str("Gamepad Support")
+        ModAPI.util.str("key.categories.misc")
     ));
     ModAPI.settings.keyBindings.push(parentScreenBind.getRef());
 
     var exitChatBind = ModAPI.util.wrap(ModAPI.reflect.getClassById("net.minecraft.client.settings.KeyBinding").constructors[0](
         ModAPI.util.str("Exit Chat"),
         0,
-        ModAPI.util.str("Gamepad Support")
+        ModAPI.util.str("key.categories.misc")
     ));
     ModAPI.settings.keyBindings.push(exitChatBind.getRef());
 
     var sendChatBind = ModAPI.util.wrap(ModAPI.reflect.getClassById("net.minecraft.client.settings.KeyBinding").constructors[0](
         ModAPI.util.str("Send Chat"),
         0,
-        ModAPI.util.str("Gamepad Support")
+        ModAPI.util.str("key.categories.misc")
     ));
     ModAPI.settings.keyBindings.push(sendChatBind.getRef());
 
     var secondaryCrouchBind = ModAPI.util.wrap(ModAPI.reflect.getClassById("net.minecraft.client.settings.KeyBinding").constructors[0](
         ModAPI.util.str("Sneak #2"),
         0,
-        ModAPI.util.str("Gamepad Support")
+        ModAPI.util.str("key.categories.misc")
     ));
     ModAPI.settings.keyBindings.push(secondaryCrouchBind.getRef());
 
@@ -800,8 +800,8 @@
         }
     }
 
-    const oldGetKeyDisplayString = ModAPI.hooks.methods[ModAPI.util.getMethodFromPackage("net.minecraft.client.settins.GameSettings", "getKeyDisplayString")];
-    ModAPI.hooks.methods[ModAPI.util.getMethodFromPackage("net.minecraft.client.settins.GameSettings", "getKeyDisplayString")] = function (keyCode) {
+    const oldGetKeyDisplayString = ModAPI.hooks.methods[ModAPI.util.getMethodFromPackage("net.minecraft.client.settings.GameSettings", "getKeyDisplayString")];
+    ModAPI.hooks.methods[ModAPI.util.getMethodFromPackage("net.minecraft.client.settings.GameSettings", "getKeyDisplayString")] = function (keyCode) {
         if (keyCode === 0) {
             return ModAPI.util.str("(none)");
         }
