@@ -1006,7 +1006,7 @@
         serialiseKeybindingList(CURRENT_KMAP_PROFILE);
     }, true);
 
-    loadProfile(PROFILE_KEYBOARD, true);
+    loadProfile(PROFILE_CONTROLLER, true);
 
     var forceShiftKey = false;
     const oldIsShiftEntry = ModAPI.hooks.methods["nlevi_PlatformInput_keyboardIsKeyDown"];
